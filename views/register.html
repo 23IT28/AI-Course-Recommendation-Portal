@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - LearnSmart</title>
+    <link rel="stylesheet" href="/css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2>Create Your Account</h2>
+                <p>Join thousands of students learning with AI-powered recommendations</p>
+            </div>
+            <form class="auth-form" id="registerForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Select Your Interests (Select at least 3)</label>
+                    <p class="form-help">This helps our AI recommend the right courses for you</p>
+                    <div class="interests-container">
+                        <span class="interest-tag" data-value="Data Science">Data Science</span>
+                        <span class="interest-tag" data-value="Web Development">Web Development</span>
+                        <span class="interest-tag" data-value="Mobile Development">Mobile Development</span>
+                        <span class="interest-tag" data-value="Business">Business</span>
+                        <span class="interest-tag" data-value="Design">Design</span>
+                        <span class="interest-tag" data-value="Marketing">Marketing</span>
+                        <span class="interest-tag" data-value="Languages">Languages</span>
+                        <span class="interest-tag" data-value="Photography">Photography</span>
+                        <span class="interest-tag" data-value="Music">Music</span>
+                        <span class="interest-tag" data-value="Health & Fitness">Health & Fitness</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="skillLevel">Current Skill Level</label>
+                    <select id="skillLevel" name="skillLevel" required>
+                        <option value="">Select your level</option>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="learningGoals">Learning Goals</label>
+                    <textarea id="learningGoals" name="learningGoals" rows="3" placeholder="What do you hope to achieve with our courses?"></textarea>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="terms" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary auth-btn">Create Account</button>
+            </form>
+            <div class="auth-footer">
+                <p>Already have an account? <a href="/login">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+</body>
+</html>

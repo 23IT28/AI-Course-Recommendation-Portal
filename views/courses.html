@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - LearnSmart</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/courses.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>LearnSmart</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/courses" class="active">Courses</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <!-- Will be populated by main.js -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="courses-container">
+        <div class="container">
+            <div class="courses-header">
+                <h1>Explore Our Courses</h1>
+                <p>Discover the perfect learning path with our AI-powered recommendations</p>
+                
+                <div class="search-box">
+                    <input type="text" id="coursesSearch" placeholder="Search for courses, skills, or categories...">
+                    <button onclick="performSearch()"><i class="fas fa-search"></i> Search</button>
+                </div>
+            </div>
+
+            <div class="courses-content">
+                <aside class="courses-sidebar">
+                    <div class="filter-section">
+                        <h3>Filters</h3>
+                        
+                        <div class="filter-group">
+                            <h4>Category</h4>
+                            <div class="filter-options">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="category" value="Data Science">
+                                    <span class="checkmark"></span>
+                                    Data Science
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="category" value="Web Development">
+                                    <span class="checkmark"></span>
+                                    Web Development
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="category" value="Mobile Development">
+                                    <span class="checkmark"></span>
+                                    Mobile Development
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="category" value="Business">
+                                    <span class="checkmark"></span>
+                                    Business
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="category" value="Design">
+                                    <span class="checkmark"></span>
+                                    Design
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="category" value="Marketing">
+                                    <span class="checkmark"></span>
+                                    Marketing
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="category" value="Languages">
+                                    <span class="checkmark"></span>
+                                    Languages
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h4>Level</h4>
+                            <div class="filter-options">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="level" value="Beginner">
+                                    <span class="checkmark"></span>
+                                    Beginner
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="level" value="Intermediate">
+                                    <span class="checkmark"></span>
+                                    Intermediate
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="level" value="Advanced">
+                                    <span class="checkmark"></span>
+                                    Advanced
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h4>Duration</h4>
+                            <div class="filter-options">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="duration" value="0-10">
+                                    <span class="checkmark"></span>
+                                    Less than 10 hours
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="duration" value="10-20">
+                                    <span class="checkmark"></span>
+                                    10-20 hours
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="duration" value="20+">
+                                    <span class="checkmark"></span>
+                                    20+ hours
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h4>Rating</h4>
+                            <div class="filter-options">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="rating" value="4.5">
+                                    <span class="checkmark"></span>
+                                    4.5 & above
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="rating" value="4.0">
+                                    <span class="checkmark"></span>
+                                    4.0 & above
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="rating" value="3.5">
+                                    <span class="checkmark"></span>
+                                    3.5 & above
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" onclick="applyFilters()">Apply Filters</button>
+                        <button class="btn btn-outline" onclick="clearFilters()">Clear All</button>
+                    </div>
+                </aside>
+                
+                <main class="courses-main">
+                    <div class="courses-toolbar">
+                        <div class="results-count">
+                            <span id="resultsCount">0</span> courses found
+                        </div>
+                        <div class="sort-options">
+                            <label for="sortBy">Sort by:</label>
+                            <select id="sortBy" onchange="sortCourses()">
+                                <option value="relevance">Relevance</option>
+                                <option value="popularity">Popularity</option>
+                                <option value="rating">Highest Rated</option>
+                                <option value="newest">Newest</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="courses-grid" id="coursesGrid">
+                        <!-- Courses will be populated by JavaScript -->
+                    </div>
+                    
+                    <div class="pagination" id="pagination">
+                        <!-- Pagination will be populated by JavaScript -->
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>LearnSmart</h3>
+                    <p>AI-powered course recommendations to help you find your perfect learning path.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/courses">Courses</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Top Categories</h3>
+                    <ul>
+                        <li><a href="/courses?category=data-science">Data Science</a></li>
+                        <li><a href="/courses?category=web-development">Web Development</a></li>
+                        <li><a href="/courses?category=business">Business</a></li>
+                        <li><a href="/courses?category=design">Design</a></li>
+                        <li><a href="/courses?category=languages">Languages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> contact@learnsmart.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Education St, Learning City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 LearnSmart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/courses.js"></script>
+</body>
+</html>

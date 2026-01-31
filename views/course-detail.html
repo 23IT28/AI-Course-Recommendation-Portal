@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details - LearnSmart</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/course-detail.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>LearnSmart</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/courses">Courses</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <!-- Will be populated by main.js -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="course-detail-container">
+        <div class="container">
+            <div class="course-hero">
+                <div class="course-image">
+                    <div class="image-placeholder" id="courseImagePlaceholder">
+                        <!-- Course image will be set via JavaScript -->
+                    </div>
+                </div>
+                <div class="course-info">
+                    <span class="course-category" id="courseCategory">Category</span>
+                    <h1 id="courseTitle">Course Title</h1>
+                    <p class="course-description" id="courseDescription">Course description will appear here...</p>
+                    
+                    <div class="course-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span id="courseDuration">0 hours</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-user-graduate"></i>
+                            <span id="courseLevel">Level</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-users"></i>
+                            <span id="courseEnrollments">0 students</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-star"></i>
+                            <span id="courseRating">0.0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-actions">
+                        <button class="btn btn-primary btn-large" id="enrollBtn">
+                            <i class="fas fa-shopping-cart"></i> Enroll Now
+                        </button>
+                        <button class="btn btn-outline" id="saveCourseBtn">
+                            <i class="far fa-bookmark"></i> Save for Later
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-content">
+                <div class="content-sidebar">
+                    <div class="content-nav">
+                        <h3>Course Content</h3>
+                        <ul id="contentList">
+                            <!-- Modules will be populated by JavaScript -->
+                        </ul>
+                    </div>
+                    
+                    <div class="instructor-info">
+                        <h3>Instructor</h3>
+                        <div class="instructor">
+                            <div class="instructor-avatar">
+                                <img src="/images/instructor-placeholder.png" alt="Instructor" id="instructorImage">
+                            </div>
+                            <div class="instructor-details">
+                                <h4 id="instructorName">Instructor Name</h4>
+                                <p id="instructorBio">Instructor bio will appear here...</p>
+                                <div class="instructor-stats">
+                                    <div class="stat">
+                                        <span id="instructorCourses">0</span>
+                                        <small>Courses</small>
+                                    </div>
+                                    <div class="stat">
+                                        <span id="instructorStudents">0</span>
+                                        <small>Students</small>
+                                    </div>
+                                    <div class="stat">
+                                        <span id="instructorRating">0.0</span>
+                                        <small>Rating</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-main">
+                    <div class="tab-navigation">
+                        <button class="tab-btn active" data-tab="overview">Overview</button>
+                        <button class="tab-btn" data-tab="curriculum">Curriculum</button>
+                        <button class="tab-btn" data-tab="reviews">Reviews</button>
+                    </div>
+                    
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="overview">
+                            <h2>About This Course</h2>
+                            <div id="courseOverview">
+                                <!-- Course overview will be populated by JavaScript -->
+                            </div>
+                            
+                            <h2>What You'll Learn</h2>
+                            <ul class="learning-objectives" id="learningObjectives">
+                                <!-- Learning objectives will be populated by JavaScript -->
+                            </ul>
+                            
+                            <h2>Prerequisites</h2>
+                            <ul class="prerequisites" id="coursePrerequisites">
+                                <!-- Prerequisites will be populated by JavaScript -->
+                            </ul>
+                        </div>
+                        
+                        <div class="tab-pane" id="curriculum">
+                            <h2>Course Curriculum</h2>
+                            <div class="curriculum-list" id="curriculumList">
+                                <!-- Curriculum will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane" id="reviews">
+                            <h2>Student Reviews</h2>
+                            <div class="reviews-summary">
+                                <div class="average-rating">
+                                    <span class="rating-value" id="averageRating">0.0</span>
+                                    <div class="stars">
+                                        <!-- Stars will be populated by JavaScript -->
+                                    </div>
+                                    <span class="rating-count" id="ratingCount">0 ratings</span>
+                                </div>
+                                <div class="rating-distribution">
+                                    <!-- Rating distribution will be populated by JavaScript -->
+                                </div>
+                            </div>
+                            
+                            <div class="reviews-list" id="reviewsList">
+                                <!-- Reviews will be populated by JavaScript -->
+                            </div>
+                            
+                            <div class="add-review" id="addReviewSection">
+                                <h3>Add Your Review</h3>
+                                <form id="reviewForm">
+                                    <div class="form-group">
+                                        <label for="reviewRating">Your Rating</label>
+                                        <div class="rating-input">
+                                            <span class="star" data-value="1">☆</span>
+                                            <span class="star" data-value="2">☆</span>
+                                            <span class="star" data-value="3">☆</span>
+                                            <span class="star" data-value="4">☆</span>
+                                            <span class="star" data-value="5">☆</span>
+                                        </div>
+                                        <input type="hidden" id="reviewRating" name="rating" value="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="reviewComment">Your Review</label>
+                                        <textarea id="reviewComment" name="comment" rows="4" placeholder="Share your experience with this course..." required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Submit Review</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <section class="related-courses">
+                <h2>Related Courses</h2>
+                <div class="courses-grid" id="relatedCourses">
+                    <!-- Related courses will be populated by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>LearnSmart</h3>
+                    <p>AI-powered course recommendations to help you find your perfect learning path.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/courses">Courses</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Top Categories</h3>
+                    <ul>
+                        <li><a href="/courses?category=data-science">Data Science</a></li>
+                        <li><a href="/courses?category=web-development">Web Development</a></li>
+                        <li><a href="/courses?category=business">Business</a></li>
+                        <li><a href="/courses?category=design">Design</a></li>
+                        <li><a href="/courses?category=languages">Languages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> contact@learnsmart.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Education St, Learning City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 LearnSmart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/course-detail.js"></script>
+</body>
+</html>
